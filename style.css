@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.current-time {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.current-time p {
+    color: #666;
+    font-size: 16px;
+}
+
+#current-time {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 24px;
+}
+
+.alarm-section {
+    margin-bottom: 30px;
+}
+
+.alarm-section label {
+    display: block;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#alarm-time {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+}
+
+#alarm-time:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.status {
+    margin: 30px 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#status {
+    font-size: 16px;
+    font-weight: 600;
+    color: #999;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#status.active {
+    color: #fff;
+    background: #667eea;
+    animation: pulse 0.5s ease-in-out;
+}
+
+#status.triggered {
+    color: #fff;
+    background: #e74c3c;
+    animation: blink 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0.7;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-set {
+    background: #667eea;
+    color: white;
+}
+
+.btn-set:hover:not(:disabled) {
+    background: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-set:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-cancel {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-cancel:hover:not(:disabled) {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn-cancel:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
